@@ -11,3 +11,4 @@ for (const t of M.TYPE_KEYS) for (const p of M.PERIODS) for (const s of ['cv', '
 }
 for (const t of M.TYPE_KEYS) { const c = M.defaultCfg(t, '1965-1974'); const U = M.uncertainty(c, M.simulate(c), M.PRIJS.nu); chk('unc ' + t, U.gas.lo + U.el.hi + U.bill.hi + U.peak.hi + U.ts.hi); const RT = M.route(c); chk('route ' + t, RT[RT.length - 1].ts); }
 console.log('checks', n, 'bad', bad, 'ms', Date.now() - t0);
+process.exitCode = bad ? 1 : 0;

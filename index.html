@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rekenmodel van het gas af</title>
+<title>RAW – Rekenmodel aardgasvrije woning</title>
+<meta name="description" content="RAW rekent per uur een heel jaar door wat een woning nodig heeft om van het gas af te gaan: isolatie, warmtepomp, energierekening, netimpact, thuisbatterij en hitte in de zomer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -209,13 +210,17 @@ footer a{color:var(--accent)}
 .disc{font-size:12.5px;color:var(--muted);margin:0;padding:0 4px}
 
 .halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+
+header .lead { font-size: 1.15rem; font-weight: 500; margin: 2px 0 8px; color: var(--ink); }
+.disc a { color: inherit; }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <span class="eyebrow">Rekenmodel warmtetransitie · RVO-modelwoningen · klimaat Eelde</span>
-  <h1>Van het gas af: wat heeft jouw woning nodig?</h1>
+  <span class="eyebrow">RAW · Rekenmodel aardgasvrije woning · RVO-modelwoningen · klimaat Eelde</span>
+  <h1>RAW – Rekenmodel aardgasvrije woning</h1>
+  <p class="lead">Wat heeft jouw woning nodig om van het gas af te gaan?</p>
   <p class="sub">Kies een modelwoning en bouwjaar en stel isolatie, verwarming, huishouden en eventueel een thuisbatterij in. Het model rekent per uur een heel jaar door: warmteverlies en aanvoertemperatuur, warmtepomp en elektrisch element, gas- en stroomverbruik, de energierekening in 2027, de belasting van het stroomnet en het risico op hitte in de zomer. Bij de belangrijkste uitkomsten staat een bandbreedte.</p>
 </header>
 
@@ -503,7 +508,7 @@ footer a{color:var(--accent)}
     </section>
   </section>
 
-  <p class="disc">Indicatief rekenmodel, geen maatwerkadvies. Laat voor een warmtepomp altijd een warmteverliesberekening van je eigen woning maken.</p>
+  <p class="disc">Indicatief rekenmodel, geen maatwerkadvies. Laat voor een warmtepomp altijd een warmteverliesberekening van je eigen woning maken. Alles wordt in je eigen browser berekend; er wordt niets opgeslagen of verstuurd. <span id="versie"></span> · <a href="https://github.com/jeroenhut/RAW">broncode en wijzigingen op GitHub</a></p>
 </main>
 </div>
 </div>
@@ -3892,6 +3897,7 @@ update();
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (last) renderTab(); }, 150); });
 try { new MutationObserver(() => { if (last) renderAll(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); } catch (e) {}
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (last) renderAll(); }); } catch (e) {}
+{ const v = document.getElementById('versie'); if (v && M.MODEL_VERSIE) v.textContent = 'Modelversie ' + M.MODEL_VERSIE; }
 })();
 </script>
 </body>

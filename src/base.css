@@ -199,3 +199,6 @@ footer a{color:var(--accent)}
 .disc{font-size:12.5px;color:var(--muted);margin:0;padding:0 4px}
 
 .halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+
+header .lead { font-size: 1.15rem; font-weight: 500; margin: 2px 0 8px; color: var(--ink); }
+.disc a { color: inherit; }

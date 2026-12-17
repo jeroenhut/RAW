@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## Repository en pagina (17 december 2026, model ongewijzigd 2.4.1)
+
+- Nieuwe naam: **RAW – Rekenmodel aardgasvrije woning**, in de titel en de kop van de pagina. Onderaan staan de modelversie en een link naar de broncode.
+- De code staat op GitHub (jeroenhut/RAW) en de site op GitHub Pages.
+- README voor buitenstaanders, uitleg bij de toetsen (`tests/README.md`), `npm run build`, `npm test` en `npm run test:ui`.
+- `t9.js` (CBS) en `sweep.js` stoppen nu met een foutcode als een profiel buiten 12% valt of er een ongeldig getal is. Bij elke push draaien de toetsen automatisch (GitHub Actions).
+
 ## 2.4.1 (30 november 2026): boiler op een vast tijdstip, kleuren voor rood-groenblindheid
 
 - **Boiler opwarmen op een vast tijdstip:** nieuwe keuze naast direct na gebruik, eigen zonnestroom en uurprijs. Vanaf een instelbaar uur (standaard 10:00) warmt het vat op tot het vol is, zoals een tijdklok. Zakt het vat onder 25%, dan warmt hij direct tot de helft. Rekenvoorbeeld (twee-onder-een-kap 1975–1991, all-electric, boilervat, 3 bewoners, 10 panelen zuid): om 10:00 komt 38% van de stroom voor warm water uit eigen zon, om 22:00 0%; het stroomverbruik voor warm water blijft gelijk (769 tegenover 798 kWh).

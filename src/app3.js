@@ -576,4 +576,5 @@ update();
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (last) renderTab(); }, 150); });
 try { new MutationObserver(() => { if (last) renderAll(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); } catch (e) {}
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (last) renderAll(); }); } catch (e) {}
+{ const v = document.getElementById('versie'); if (v && M.MODEL_VERSIE) v.textContent = 'Modelversie ' + M.MODEL_VERSIE; }
 })();

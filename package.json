@@ -1,4 +1,13 @@
 {
+  "name": "raw-rekenmodel-aardgasvrije-woning",
+  "version": "2.4.1",
+  "description": "RAW: uurmodel dat doorrekent wat een woning nodig heeft om van het gas af te gaan (isolatie, warmtepomp, energierekening, netimpact, thuisbatterij, hitte).",
+  "private": true,
+  "scripts": {
+    "build": "cat part1.js part2.js > model.js && python3 build.py",
+    "test": "node tests/t9.js && node tests/t10.js && node tests/t11.js && node tests/sweep.js",
+    "test:ui": "python3 tests/check2.py"
+  },
   "dependencies": {
     "d3": "^7.9.0",
     "d3-sankey": "^0.12.3"

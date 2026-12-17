@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 test.html
 __pycache__/
 *.pyc
