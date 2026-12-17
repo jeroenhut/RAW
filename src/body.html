@@ -1,0 +1,296 @@
+<div class="wrap">
+<header>
+  <span class="eyebrow">Rekenmodel warmtetransitie · RVO-modelwoningen · klimaat Eelde</span>
+  <h1>Van het gas af: wat heeft jouw woning nodig?</h1>
+  <p class="sub">Kies een modelwoning en bouwjaar en stel isolatie, verwarming, huishouden en eventueel een thuisbatterij in. Het model rekent per uur een heel jaar door: warmteverlies en aanvoertemperatuur, warmtepomp en elektrisch element, gas- en stroomverbruik, de energierekening in 2027, de belasting van het stroomnet en het risico op hitte in de zomer. Bij de belangrijkste uitkomsten staat een bandbreedte.</p>
+</header>
+
+<div class="layout">
+<aside class="panel config" aria-label="Instellingen">
+  <section class="sec" aria-labelledby="s1">
+    <h3 id="s1"><span class="num">1</span>Woning</h3>
+    <div class="types" id="types" role="group" aria-label="Woningtype"></div>
+    <div class="ctl"><span class="lbl">Bouwjaar</span><div class="seg" id="periods" role="group" aria-label="Bouwjaar"></div></div>
+    <div class="ctl"><label for="ag">Gebruiksoppervlakte <output id="ag-o"></output></label><input id="ag" type="range" min="40" max="300" step="1"></div>
+    <div class="ctl" id="pos-ctl"><span class="lbl">Ligging in het gebouw</span><div class="seg" id="positie" role="group" aria-label="Ligging"></div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s2">
+    <h3 id="s2"><span class="num">2</span>Isolatie en ventilatie</h3>
+    <div class="seg" id="presets" role="group" aria-label="Isolatieniveau in één keer"></div>
+    <div id="comp"></div>
+    <div class="ctl"><span class="lbl">Ventilatie</span><div class="seg" id="vent" role="group" aria-label="Ventilatie"></div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s3">
+    <h3 id="s3"><span class="num">3</span>Verwarming en warm water</h3>
+    <div class="cards" id="system" role="group" aria-label="Warmteopwekker"></div>
+    <div class="ctl" id="hp-ctl">
+      <label for="hpkw">Vermogen warmtepomp (typeplaatje, 7 °C buiten) <output id="hpkw-o"></output></label>
+      <input id="hpkw" type="range" min="3" max="20" step="1">
+      <label class="switch" for="hpauto"><span>Automatisch op advies</span><input type="checkbox" id="hpauto" checked></label>
+    </div>
+    <div class="ctl" id="el-ctl"><span class="lbl">Elektrisch element (back-up) <output id="el-o"></output></span><div class="seg" id="elkw" role="group" aria-label="Vermogen elektrisch element"></div>
+      <div class="seg" id="elon" role="group" aria-label="Wanneer springt het element bij"></div><p class="hint" id="el-h"></p></div>
+    <div class="ctl" id="hyb-ctl"><label for="hybsw">Hybride schakelt naar de ketel onder <output id="hybsw-o"></output></label><input id="hybsw" type="range" min="-10" max="6" step="1"></div>
+    <div class="ctl"><span class="lbl">Afgifte</span><div class="seg" id="afgifte" role="group" aria-label="Afgiftesysteem"></div></div>
+    <div class="ctl" id="slaap-ctl"><span class="lbl">Slaapkamers minimaal (bij −10 °C)</span><div class="seg" id="tslaap" role="group" aria-label="Temperatuur slaapkamers"></div><p class="hint">Slaapkamers krijgen ook warmte van beneden, via de vloer en het trapgat.</p></div>
+    <div class="ctl"><span class="lbl">Warm tapwater</span><div class="seg" id="tapwater" role="group" aria-label="Warm tapwater"></div></div>
+    <div class="ctl" id="wpb-ctl"><label for="wpbkw">Vermogen warmtepompboiler (stroom) <output id="wpbkw-o"></output></label><input id="wpbkw" type="range" min="0.25" max="1.5" step="0.05"></div>
+    <div class="ctl" id="boiler-ctl"><span class="lbl">Boiler opwarmen</span><div class="seg" id="boilerst" role="group" aria-label="Wanneer warmt de boiler op"></div>
+      <div class="ctl" id="btijd-ctl"><label for="btijd">Opwarmen vanaf <output id="btijd-o"></output></label><input id="btijd" type="range" min="0" max="23" step="1"></div><p class="hint" id="boiler-h"></p></div>
+    <label class="switch" for="dwtw"><span>Douche-wtw (warmteterugwinning uit douchewater)</span><input type="checkbox" id="dwtw"></label>
+    <div class="ctl"><span class="lbl">Koken</span><div class="seg" id="koken" role="group" aria-label="Koken"></div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s4">
+    <h3 id="s4"><span class="num">4</span>Huishouden en stroom</h3>
+    <div class="ctl"><span class="lbl">Leefritme</span><div class="seg" id="profiel" role="group" aria-label="Leefritme van het huishouden"></div><p class="hint" id="profiel-h"></p></div>
+    <div class="row2">
+      <div class="ctl"><label for="pers">Bewoners <output id="pers-o"></output></label><input id="pers" type="range" min="1" max="6" step="1"></div>
+      <div class="ctl"><label for="tset">Thermostaat <output id="tset-o"></output></label><input id="tset" type="range" min="17" max="22" step="0.5"></div>
+    </div>
+    <div class="ctl"><span class="lbl">Stookgedrag</span><div class="seg" id="gedrag" role="group" aria-label="Stookgedrag"></div><p class="hint" id="gedrag-h"></p></div>
+    <div class="ctl"><label for="pv">Zonnepanelen <output id="pv-o"></output></label><input id="pv" type="range" min="0" max="30" step="1"></div>
+    <div class="ctl" id="pvr-ctl"><span class="lbl">Ligging zonnepanelen</span><div class="seg" id="pvrichting" role="group" aria-label="Ligging zonnepanelen"></div><p class="hint" id="pvr-h"></p></div>
+    <label class="switch" for="ev"><span>Elektrische auto, thuis laden</span><input type="checkbox" id="ev"></label>
+    <div id="ev-ctl" class="sec" style="padding:0;border:0;gap:12px">
+      <div class="ctl"><label for="evkm">Kilometers per jaar <output id="evkm-o"></output></label><input id="evkm" type="range" min="4000" max="35000" step="1000"></div>
+      <div class="row2">
+        <div class="ctl"><span class="lbl">Laadvermogen</span><div class="seg" id="evkw" role="group" aria-label="Laadvermogen"></div></div>
+        <div class="ctl"><span class="lbl">Laden</span><div class="seg" id="evmode" role="group" aria-label="Laadmoment"></div></div>
+      </div>
+    </div>
+    <label class="switch" for="slim"><span>Zonnepanelen uitzetten bij een negatieve uurprijs</span><input type="checkbox" id="slim"></label>
+    <label class="switch" for="vaat"><span>Vaatwasser</span><input type="checkbox" id="vaat"></label>
+    <div class="ctl"><span class="lbl">Wasmachine</span><div class="seg" id="wasm" role="group" aria-label="Wasmachine"></div></div>
+    <div class="ctl"><span class="lbl">Droger</span><div class="seg" id="droger" role="group" aria-label="Droger"></div></div>
+    <div class="ctl"><span class="lbl">Wassen, drogen en vaatwasser</span><div class="seg" id="appgedrag" role="group" aria-label="Wanneer draaien de apparaten"></div><p class="hint" id="app-h"></p></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s5">
+    <h3 id="s5"><span class="num">5</span>Thuisbatterij</h3>
+    <label class="switch" for="bat"><span>Thuisbatterij</span><input type="checkbox" id="bat"></label>
+    <div id="bat-ctl" class="sec" style="padding:0;border:0;gap:12px">
+      <div class="row2">
+        <div class="ctl"><label for="batkwh">Opslag <output id="batkwh-o"></output></label><input id="batkwh" type="range" min="2" max="20" step="1"></div>
+        <div class="ctl"><label for="batkw">Vermogen <output id="batkw-o"></output></label><input id="batkw" type="range" min="1" max="10" step="0.5"></div>
+      </div>
+      <div class="ctl"><span class="lbl">Stand</span><div class="seg" id="batmode" role="group" aria-label="Stand van de batterij"></div><p class="hint" id="batmode-h"></p></div>
+      <div class="ctl" id="batlim-ctl"><label for="batlim">Afname en teruglevering begrenzen op <output id="batlim-o"></output></label><input id="batlim" type="range" min="1" max="8" step="0.5"></div>
+      <label class="num-in" for="batprijs"><span>Prijs inclusief installatie (€ per kWh)</span><input id="batprijs" type="number" step="10" min="200" max="2000"></label>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="s6">
+    <h3 id="s6"><span class="num">6</span>Zomer</h3>
+    <div class="ctl"><span class="lbl">Zonwering</span><div class="seg" id="zonw" role="group" aria-label="Zonwering"></div></div>
+    <div class="ctl"><span class="lbl">Ramen open in de zomer</span><div class="seg" id="zvent" role="group" aria-label="Ventileren in de zomer"></div><p class="hint" id="zvent-h"></p></div>
+    <label class="switch" for="koel"><span>Koelen met de warmtepomp</span><input type="checkbox" id="koel"></label>
+    <p class="hint" id="koel-h"></p>
+    <label class="switch" for="airco"><span>Airco (lucht/lucht-warmtepomp)</span><input type="checkbox" id="airco"></label>
+    <div id="airco-ctl" class="sec" style="padding:0;border:0;gap:12px">
+      <div class="ctl"><label for="aircokw">Koelvermogen airco <output id="aircokw-o"></output></label><input id="aircokw" type="range" min="1.5" max="10" step="0.5"></div>
+      <label class="switch" for="aircoverw"><span>Airco ook gebruiken om te verwarmen</span><input type="checkbox" id="aircoverw"></label>
+      <p class="hint" id="airco-h"></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="s7">
+    <h3 id="s7"><span class="num">7</span>Energieprijzen 2027</h3>
+    <div class="seg" id="scen" role="group" aria-label="Prijsniveau"></div>
+    <p class="hint" id="scen-h"></p>
+    <details class="adv"><summary>Tarieven aanpassen</summary>
+      <div id="tarieven"></div>
+    </details>
+  </section>
+
+  <section class="sec" aria-labelledby="s8">
+    <h3 id="s8"><span class="num">8</span>Vergelijken</h3>
+    <p class="hint" id="pin-h"></p>
+    <div class="seg"><button type="button" class="btn" id="pin">Zet huidige keuzes vast als vergelijking</button><button type="button" class="btn" id="unpin">Vergelijk met cv-ketel</button></div>
+  </section>
+</aside>
+
+<main class="results">
+  <nav class="tabs" role="tablist" aria-label="Thema's" id="tabs"></nav>
+
+  <section class="tabpanel" id="tab-overzicht" role="tabpanel" aria-labelledby="t-overzicht">
+    <div class="tiles" id="tiles" aria-live="polite"></div>
+    <div class="verdict" id="verdict"></div>
+    <section class="panel" aria-labelledby="h-route">
+      <div class="panel-head"><h2 id="h-route">Route naar aardgasvrij</h2><span class="unit">stap voor stap vanaf jouw keuzes</span></div>
+      <div class="route" id="route"></div>
+      <p class="note" id="route-n"></p>
+    </section>
+  </section>
+
+  <section class="tabpanel" id="tab-warmte" role="tabpanel" aria-labelledby="t-warmte" hidden>
+    <p class="lead">Hoeveel warmte de woning verliest, welk vermogen de warmtepomp heeft en welke aanvoertemperatuur de radiatoren of vloer nodig hebben.</p>
+    <section class="panel" aria-labelledby="h-loss">
+      <div class="panel-head"><h2 id="h-loss">Warmteverlies en vermogen per buitentemperatuur</h2><span class="unit">beweeg over de grafiek voor de waarden</span></div>
+      <div class="legend" id="loss-lg"></div>
+      <div class="fig" id="c-loss"></div>
+      <div class="fig" id="c-hist"></div>
+      <p class="note" id="loss-n"></p>
+    </section>
+    <div class="two">
+      <section class="panel" aria-labelledby="h-afg">
+        <div class="panel-head"><h2 id="h-afg">Aanvoertemperatuur per afgiftesysteem</h2><span class="unit">bij −10 °C buiten</span></div>
+        <div class="fig" id="c-afg"></div>
+        <p class="note" id="afg-n"></p>
+      </section>
+      <section class="panel" aria-labelledby="h-zone">
+        <div class="panel-head"><h2 id="h-zone">Woonkamer en slaapkamers</h2><span class="unit">bij −10 °C buiten</span></div>
+        <div class="fig" id="c-zone"></div>
+        <p class="note" id="zone-n"></p>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="h-stook">
+      <div class="panel-head"><h2 id="h-stook">Stooklijn en rendement</h2><span class="unit">per buitentemperatuur</span></div>
+      <div class="legend" id="stook-lg"></div>
+      <div class="fig" id="c-stook"></div>
+      <p class="note" id="stook-n"></p>
+    </section>
+    <div class="duo">
+      <section class="panel" aria-labelledby="h-huis">
+        <div class="panel-head"><h2 id="h-huis">Doorsnede van de woning</h2><div class="seg" id="secte" role="group" aria-label="Buitentemperatuur doorsnede"></div></div>
+        <div class="fig" id="c-huis"></div>
+        <p class="note">Pijldikte volgt het warmteverlies (rekenwaarde). De aanvoertemperatuur is wat de radiatoren of vloer bij deze buitentemperatuur nodig hebben.</p>
+      </section>
+      <section class="panel" aria-labelledby="h-sankey">
+        <div class="panel-head"><h2 id="h-sankey">Warmtestromen in een jaar</h2><span class="unit">kWh per jaar, ruimteverwarming</span></div>
+        <div class="fig" id="c-sankey"></div>
+        <p class="note">Links waar de warmte vandaan komt, rechts waar ze het huis verlaat. Alleen de warmte van bewoners, apparaten en zon die echt nodig is telt mee.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tab-rekening" role="tabpanel" aria-labelledby="t-rekening" hidden>
+    <p class="lead">De energierekening in 2027 met een vast en een dynamisch contract, en wat een thuisbatterij oplevert.</p>
+    <section class="panel" aria-labelledby="h-cost">
+      <div class="panel-head"><h2 id="h-cost">Energierekening 2027</h2><span class="unit">€ per jaar, inclusief btw</span></div>
+      <div class="legend" id="cost-lg"></div>
+      <div class="fig" id="c-cost"></div>
+      <div class="kv" id="cost-kv"></div>
+      <p class="note" id="cost-n"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-bat">
+      <div class="panel-head"><h2 id="h-bat">Thuisbatterij</h2><span class="unit" id="bat-u"></span></div>
+      <div id="bat-body"></div>
+    </section>
+  </section>
+
+  <section class="tabpanel" id="tab-net" role="tabpanel" aria-labelledby="t-net" hidden>
+    <p class="lead">Wat de woning van het stroomnet vraagt en teruglevert: elk uur van het jaar tegenover een woning met cv-ketel, hoeveel stroom je zelf opwekt en gebruikt, de koudste dag, de eigen aansluiting en de andere modelwoningen.</p>
+    <section class="panel" aria-labelledby="h-year">
+      <div class="panel-head"><h2 id="h-year">Stroom van en naar het net, elk uur van het jaar</h2><span class="unit">kW, jouw woning</span></div>
+      <div class="fig" id="c-year"></div>
+      <p class="note" id="year-n"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-dur">
+      <div class="panel-head"><h2 id="h-dur">Hoeveel uur per jaar welke netbelasting</h2><span class="unit">uren per jaar, tegenover dezelfde woning met cv-ketel</span></div>
+      <div class="fig" id="c-bands"></div>
+      <div class="legend" id="dur-lg"></div>
+      <div class="fig" id="c-dur"></div>
+      <p class="note" id="dur-n"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-self">
+      <div class="panel-head"><h2 id="h-self">Zelfvoorzienend, per jaar en per maand</h2><span class="unit">deel van het stroomverbruik dat niet van het net komt</span></div>
+      <div class="kpis" id="self-kpi"></div>
+      <div class="legend" id="self-lg"></div>
+      <div class="fig" id="c-self"></div>
+      <p class="note" id="self-n"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-dhwzon" id="dhwzon-panel">
+      <div class="panel-head"><h2 id="h-dhwzon">Warm water uit eigen zonnestroom</h2><span class="unit">deel van de stroom voor warm water, per aantal zonnepanelen</span></div>
+      <div class="kpis" id="dhwzon-kpi"></div>
+      <div class="legend" id="dhwzon-lg"></div>
+      <div class="fig" id="c-dhwzon"></div>
+      <p class="note" id="dhwzon-n"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-peaks">
+      <div class="panel-head"><h2 id="h-peaks">Hoogste uur per dag</h2><span class="unit">kW afname (boven) en teruglevering (onder)</span></div>
+      <div class="legend" id="peaks-lg"></div>
+      <div class="fig" id="c-peaks"></div>
+      <p class="note" id="peaks-n"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-net">
+      <div class="panel-head"><h2 id="h-net">Gelijktijdige belasting per woning</h2><div class="seg" id="dayview" role="group" aria-label="Dagtype"></div></div>
+      <div class="duo">
+        <div style="display:grid;gap:12px;min-width:0">
+          <div class="legend" id="day-lg"></div>
+          <div class="fig" id="c-day"></div>
+          <p class="note" id="day-n"></p>
+          <h2 class="subh">Past het op je aansluiting?</h2>
+          <div class="fig" id="c-conn"></div>
+          <p class="note" id="conn-n"></p>
+        </div>
+        <div style="display:grid;gap:12px;min-width:0">
+          <h2 class="subh">Netbelasting tegenover alle modelwoningen</h2>
+          <div class="legend" id="comp-lg"></div>
+          <div class="fig" id="c-comp"></div>
+          <p class="note" id="comp-n"></p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="tabpanel" id="tab-zomer" role="tabpanel" aria-labelledby="t-zomer" hidden>
+    <p class="lead">Hoe warm het binnen wordt in een gewone zomer en tijdens een hittegolf, en wat zonwering, slim ventileren, isoleren of koelen doen.</p>
+    <div class="verdict" id="risk"></div>
+    <section class="panel" aria-labelledby="h-hw">
+      <div class="panel-head"><h2 id="h-hw">Tijdens een hittegolf</h2><span class="unit">temperatuur per uur, tien dagen</span></div>
+      <div class="legend" id="hw-lg"></div>
+      <div class="fig" id="c-hw"></div>
+      <p class="note" id="hw-n"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-maat">
+      <div class="panel-head"><h2 id="h-maat">Wat helpt tegen hitte?</h2><span class="unit">slaapkamers, vergeleken met de huidige keuzes</span></div>
+      <div class="tblwrap" id="maat"></div>
+      <p class="note" id="maat-n"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-zj">
+      <div class="panel-head"><h2 id="h-zj">Een gewone zomer</h2><span class="unit">hoogste temperatuur per dag, mei tot en met september</span></div>
+      <div class="legend" id="zj-lg"></div>
+      <div class="fig" id="c-zj"></div>
+      <p class="note" id="zj-n"></p>
+    </section>
+  </section>
+
+  <section class="tabpanel" id="tab-onderbouwing" role="tabpanel" aria-labelledby="t-onderbouwing" hidden>
+    <p class="lead">Hoe zeker zijn de uitkomsten, hoe goed past het model bij gemeten verbruik, en hoe rekent het?</p>
+    <section class="panel" aria-labelledby="h-unc">
+      <div class="panel-head"><h2 id="h-unc">Bandbreedte van de uitkomsten</h2><span class="unit">voor jouw keuzes</span></div>
+      <div class="tblwrap" id="unc"></div>
+      <p class="note" id="unc-n"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-val">
+      <div class="panel-head"><h2 id="h-val">Model tegenover gemeten gasverbruik (CBS)</h2><span class="unit">m³ per jaar, woningen met cv-ketel</span></div>
+      <div class="legend" id="val-lg"></div>
+      <div class="fig" id="c-val"></div>
+      <p class="note" id="val-n"></p>
+    </section>
+    <div class="two">
+      <section class="panel" aria-labelledby="h-mc">
+        <div class="panel-head"><h2 id="h-mc">Besparing per isolatiemaatregel</h2><span class="unit">m³ gas per jaar</span></div>
+        <div class="tblwrap" id="mc"></div>
+        <p class="note" id="mc-n"></p>
+      </section>
+      <section class="panel" aria-labelledby="h-hyb">
+        <div class="panel-head"><h2 id="h-hyb">Warmtepompen in de praktijk</h2><span class="unit">Installatiemonitor</span></div>
+        <div class="tblwrap" id="hyb"></div>
+        <p class="note" id="hyb-n"></p>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="h-meth">
+      <div class="panel-head"><h2 id="h-meth">Hoe het model rekent</h2></div>
+      <div id="meth" class="note" style="display:grid;gap:10px;max-width:110ch"></div>
+    </section>
+  </section>
+
+  <p class="disc">Indicatief rekenmodel, geen maatwerkadvies. Laat voor een warmtepomp altijd een warmteverliesberekening van je eigen woning maken.</p>
+</main>
+</div>
+</div>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>

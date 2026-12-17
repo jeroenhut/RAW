@@ -1,0 +1,18 @@
+const M = require('../model.js');
+const c = M.defaultCfg('twee1kap', '1965-1974', { system: 'ae_lucht', tapwater: 'wpvat', koken: 'inductie', panelen: 10, personen: 3, batKwh: 10, batMode: 'nom' });
+const T = (n, f) => { const t = process.hrtime.bigint(); const r = f(); console.log(n.padEnd(22), (Number(process.hrtime.bigint() - t) / 1e6).toFixed(1), 'ms'); return r; };
+M.climate();
+const R = T('simulate hourly', () => M.simulate(c, { keepHourly: true }));
+T('simulate', () => M.simulate(c));
+T('simulate noBat', () => M.simulate(c, { noBat: true }));
+T('baseline', () => M.simulate(M.baselineCfg(c)));
+T('route', () => M.route(c));
+T('route2', () => M.route(c));
+T('gridDay koud', () => M.gridDay(c, 'koud'));
+T('gridDay zomer', () => M.gridDay(c, 'zomer'));
+T('uncertainty', () => M.uncertainty(c, R, M.PRIJS.nu));
+T('summer normaal', () => M.summerSim(c, 'normaal'));
+T('summer hittegolf', () => M.summerSim(c, 'hittegolf'));
+T('compSet 56x2 gridDay', () => { for (const t of M.TYPE_KEYS) for (const p of M.PERIODS) { M.gridDay(M.defaultCfg(t, p, { system: 'ae_lucht' }), 'koud'); M.gridDay(M.defaultCfg(t, p), 'koud'); } });
+T('emission x6', () => { for (const a of ['bestaand','modern','groter','lt','vvbeneden','vv']) M.prep(Object.assign({}, c, { afgifte: a })); });
+T('costs', () => M.costs(c, R, M.PRIJS.nu));
